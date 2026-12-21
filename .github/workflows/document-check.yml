@@ -1,0 +1,38 @@
+name:Document CI
+ON:[push,pull_request]
+
+permissions:
+contents:read
+
+jobs:
+document-tests:
+runs-on:ubuntu-latest
+
+steps:
+name:check out the pushed documents
+uses:actions/checkout@v7
+name:install document-check dependency 
+run:|
+    sudo apt-get update 
+    sudo apt-get install -y dos2unix
+    name:test required documents 
+    shell:bash 
+    run:|
+       test -s README.md ||{
+           echo "Fail:README.md is missing or empty."
+           exit 1
+       }
+       test -s project-plan.txt || {
+             echo "fail:project-plan.txt is missing or empty"
+             exit 1
+      }
+      echo"PASS:reqired documents exist"
+      -name: Test approved project status
+       shell:bash 
+       run:|
+          dos2unix -q project-plan.txt grep -Fxq "status:approved"
+       project-plan.txt ||{
+             echo "FAIL:expected status:approved in project-plan.txt"
+             exit1
+       }
+       echo "PASS: project status is approved"  
