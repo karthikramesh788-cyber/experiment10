@@ -1,2 +1,2 @@
-project:campus study guide
-status :approved
+Project: Campus Study Guide
+Status: Approved
